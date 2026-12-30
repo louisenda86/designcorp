@@ -2,6 +2,8 @@
 
 Twelve MEJALISM CORP posters rebuilt as twelve full-window 3D anime worlds in three.js. Letters and objects are real mesh: grab them, throw them, press them, walk the camera around them. Each world loops in 30 seconds and comes with notes on its design, its history, and prompts for rebuilding it with an AI agent.
 
+**Live site: https://louisenda86.github.io/designcorp/**
+
 ![The twelve worlds](img/worlds.jpg)
 
 ## Run it
