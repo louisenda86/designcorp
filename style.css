@@ -1,0 +1,86 @@
+@font-face { font-family: "Inter Tight"; src: url(fonts/inter-tight.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+@font-face { font-family: "Geist Mono"; src: url(fonts/geist-mono.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+@font-face { font-family: "Kode Mono"; src: url(fonts/kode-mono.woff2) format("woff2"); font-weight: 400 700 }
+@font-face { font-family: "Zen Kaku"; src: url(fonts/zen-kaku.woff2) format("woff2"); font-weight: 500 }
+:root { --ink: #fbf8ee; --soft: #fbf8eec7; --hair: #fbf8ee38; --live: #ff8a5c; --pad: clamp(12px, 1.7vw, 24px); --head: 48px; --foot: 56px; color-scheme: dark; background: #0b0e10; color: var(--ink); font: 400 15px/1.5 "Inter Tight", Helvetica, Arial, sans-serif }
+:root[data-tone=light] { --ink: #111518; --soft: #111518d1; --hair: #11151833; --live: #a83410; color-scheme: light }
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; height: 100dvh; overflow: hidden; -webkit-tap-highlight-color: transparent }
+[hidden] { display: none !important }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: inherit }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: inherit }
+a:hover { color: var(--live) }
+:focus-visible { outline: 2px solid var(--live); outline-offset: -2px; border-radius: 4px }
+svg { fill: currentColor; display: block }
+[data-glass] { opacity: 0; visibility: hidden }
+.plain [data-glass] { opacity: 1; visibility: visible; background: #0b0e10e6 }
+
+/* Controls */
+#top { position: fixed; left: var(--pad); right: var(--pad); top: var(--pad); height: var(--head); display: flex; align-items: center; gap: 12px; pointer-events: none }
+#brand { height: var(--head); display: grid; place-items: center; padding: 0 14px 0 12px; margin-right: auto; border-radius: 24px }
+#brand svg { height: 25px; width: auto }
+#tools { display: flex; height: var(--head); padding: 0 6px; border-radius: 24px; pointer-events: auto }
+#tools button, #steps button, #info { width: 44px; height: 100%; min-height: 44px; display: grid; place-items: center; transition: color .2s, transform .35s cubic-bezier(.2, 1.6, .4, 1) }
+#tools svg { width: 20px; height: 20px } #tools button[aria-pressed=true]:not(#sound) { color: var(--live) } #tools button:disabled { opacity: .35 }
+#tools button:hover, #steps button:hover, #info:hover, #tabs button:hover { color: var(--live) }
+#tools button:hover svg, #steps button:hover svg { transform: scale(1.14) }
+#sound[aria-pressed=true] .off, #sound[aria-pressed=false] .on, #play[data-on=true] .off, #play[data-on=false] .on { display: none }
+#hint, #feedback { font-size: 14px; white-space: nowrap }
+#feedback:not(:empty) + #hint { display: none } #hint { transition: opacity .5s } .idle #hint, .bare #top > span { opacity: 0 }
+#hint, #feedback:not(:empty) { padding: 5px 12px; border-radius: 16px; background: #0b0e10b8; color: #fbf8ee }
+
+#bar { position: fixed; left: var(--pad); right: var(--pad); bottom: var(--pad); height: var(--foot); display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); padding: 0 8px 0 20px; border-radius: 28px }
+#caption { display: flex; align-items: center; flex: 0 1 auto }
+h1 { margin: 0; font-size: 18px; font-weight: 540; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#info svg { width: 21px; height: 21px } #info[aria-expanded=true] { color: var(--live) }
+#line { position: relative; flex: 1 1 0; height: 44px; touch-action: none }
+#line .rail { position: absolute; left: 0; top: 50%; width: 100%; height: 10px; margin-top: -5px; overflow: visible }
+#line .bead { position: absolute; left: 0; top: 50%; width: 22px; height: 30px; margin: -15px 0 0 -11px; color: var(--live) }
+time { font: 400 13px/1 "Geist Mono", ui-monospace, monospace; color: var(--soft) }
+#steps { display: flex; height: 100% } #steps svg { width: 20px; height: 20px }
+#steps #browse { display: flex; align-items: center; gap: 8px; width: auto; padding: 0 8px } #browse svg { width: 16px; height: 16px }
+
+/* Sheet on the left, notes on the right */
+#desk { position: fixed; inset: calc(var(--pad) * 2 + var(--head)) var(--pad) calc(var(--pad) * 2 + var(--foot)); display: grid; grid-template-columns: minmax(0, 1fr) min(470px, 42vw); gap: clamp(20px, 4vw, 64px); pointer-events: none }
+#cell { height: 100% }
+#desk.solo { grid-template-columns: minmax(0, 1fr) } #desk.solo #card { display: none }
+.scene #desk { grid-template-columns: minmax(0, 1fr) min(440px, 42vw) }
+#card { align-self: center; max-height: 100%; display: flex; flex-direction: column; border-radius: 22px; pointer-events: auto; overflow: hidden }
+.scene #card { align-self: end }
+#tabs { display: flex; gap: 4px; padding: 10px 14px 0; flex: none }
+#tabs button { height: 44px; padding: 0 12px; font-size: 16px; font-weight: 500; color: var(--soft); position: relative; transition: color .2s }
+#tabs button[aria-pressed=true] { color: var(--ink) } #tabs button[aria-pressed=true]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; background: var(--live); clip-path: polygon(0 50%, 35% 0, 100% 50%, 35% 100%) }
+#notes { mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 26px), transparent); padding: 10px 26px 26px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--hair) transparent; outline-offset: -4px }
+#notes p { margin: 10px 0 14px; text-wrap: pretty } #notes .lead { font-size: 17px; line-height: 1.48 } #notes .note { font-size: 13.5px; color: var(--soft); margin: 18px 0 0 } #notes dl + h2 { margin: 22px 0 0 }
+.chips { list-style: none; margin: 18px 0 16px; padding: 0; display: flex; gap: 8px } .chips li { flex: 1 1 0 } .chip { display: block; width: 100%; text-align: left; padding: 4px 0; font: 400 13px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: -.02em } .chip i { display: block; height: 30px; margin-bottom: 8px; border-radius: 6px; box-shadow: 0 0 0 1px var(--hair); transition: transform .35s cubic-bezier(.2, 1.6, .4, 1) } .chip:hover { color: var(--live) } .chip:hover i { transform: translateY(-3px) }
+dl { margin: 0 } dl div { display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--hair) } dt { color: var(--soft) } dd { margin: 0 }
+.years { list-style: none; margin: 8px 0 0; padding: 0 } .years li { display: grid; grid-template-columns: 58px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--hair) } .years li:first-child { border-top: 0 } .years b { font: 500 15px/1.5 "Geist Mono", ui-monospace, monospace } #notes .years p { margin: 0 } .years a { font-size: 13.5px; color: var(--soft); white-space: nowrap } .years a:hover { color: var(--live) }
+.ask header { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--hair) } h2 { font-size: 15px; font-weight: 560; margin: 0 } .copy { height: 44px; padding: 0 4px 0 20px; text-decoration: underline; text-underline-offset: 3px } .copy:hover { color: var(--live) }
+pre { margin: 0 0 16px; font: 400 13px/1.55 "Geist Mono", ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text }
+
+/* The tray */
+#tray { position: fixed; right: var(--pad); bottom: calc(var(--pad) * 1.5 + var(--foot)); width: min(680px, 100vw - var(--pad) * 2); max-height: calc(100dvh - var(--foot) - var(--head) - var(--pad) * 4); overflow: auto; scrollbar-width: none; padding: 16px; border-radius: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 12px }
+.pick { display: flex; flex-direction: column; justify-content: flex-start; text-align: left; font-size: 13px; line-height: 1.25; opacity: .84 } .pick:hover, .pick[aria-current=true] { opacity: 1 } .pick[aria-current=true] { color: var(--live) }
+.cut { display: block; width: 100%; height: auto; border-radius: 5px; margin-bottom: 6px; box-shadow: 0 0 0 1px var(--hair) } .cut { aspect-ratio: 16 / 9; background: url(img/worlds.jpg) 0 0 / 400% 300% } .pick[aria-current=true] .cut { box-shadow: 0 0 0 2px var(--live) }
+
+#show { position: fixed; right: var(--pad); bottom: var(--pad); height: 44px; padding: 0 16px; border-radius: 22px; background: #0b0e10b8; color: #fbf8ee; opacity: 0; transition: opacity .3s } #show:hover, #show:focus-visible, .bare:not(.idle) #show { opacity: 1 }
+.stamp { position: fixed; width: 110px; height: 110px; margin: -55px 0 0 -55px; pointer-events: none; color: var(--live); animation: stamp .8s cubic-bezier(.1, .8, .2, 1) forwards }
+@keyframes stamp { from { transform: scale(.15) rotate(-50deg); opacity: 1 } 45% { opacity: .85 } to { transform: scale(1.1) rotate(14deg); opacity: 0 } }
+#status { position: fixed; inset: 0; margin: auto; width: max-content; max-width: 80vw; height: max-content; display: grid; justify-items: center; gap: 12px; text-align: center; color: #fbf8ee } #status svg { width: 74px; height: 76px } #status p { margin: 0 } #status[data-loading] svg { animation: wake 1.5s infinite alternate ease-in-out } #retry { border: 1px solid; border-radius: 22px; height: 44px; padding: 0 18px }
+@keyframes wake { from { clip-path: inset(0 0 88% 0) } to { clip-path: inset(0) } }
+@media (prefers-reduced-motion: reduce) { .stamp { display: none } #status[data-loading] svg { animation: none } }
+
+@media (max-width: 1000px) { #browse span { display: none } #steps #browse { width: 44px; justify-content: center } time { display: none } }
+@media (max-height: 560px) { :root { --head: 44px; --foot: 48px; --pad: 10px } }
+/* Upright and narrow: picture above, notes below, the line gets its own row. */
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  :root { --foot: 104px }
+  #desk, .scene #desk { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46% minmax(0, 1fr); gap: 14px } #desk.solo { grid-template-rows: minmax(0, 1fr) }
+  .scene #desk { grid-template-rows: 42% minmax(0, 1fr) } .scene #desk.solo { grid-template-rows: minmax(0, 1fr) }
+  #card, .scene #card { align-self: start; border-radius: 18px } #notes { padding: 8px 18px 26px }
+  #bar { flex-wrap: wrap; align-content: center; gap: 0; padding: 0 8px 0 18px; border-radius: 24px } #line { order: 3; flex: 1 0 calc(100% - 10px); margin-right: 10px } #caption { flex: 1 1 0 } #steps { height: 48px }
+  #tray { grid-template-columns: repeat(3, 1fr) }
+}
+@media (max-width: 700px) { #share { display: none !important } }
+@media (max-width: 520px) { #full, #cam { display: none !important } #tools button { width: 44px } #tools { padding: 0 4px } #brand { padding: 0 10px 0 6px } #brand svg { height: 21px } #hint { position: absolute; right: 0; top: calc(100% + 8px) } #feedback:not(:empty) { position: absolute; right: 0; top: calc(100% + 8px) } }

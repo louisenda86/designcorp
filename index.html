@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-tone="dark">
+<head>
+<meta charset="utf-8">
+<title>MEJALISM CORP sheets</title>
+<meta name="description" content="Twelve posters by MEJALISM CORP rebuilt as twelve full-window 3D anime worlds in three.js. Every letter and object is mesh you can grab, throw, hit and walk around: glass lenses in water, a cube cloud, a claw machine, a speedboat, a robot arm playing shogi, a snowfield, an optical bench with traced light. A cel-shaded character lives in most of them. A mesh view, the original living posters, notes on design and history, and prompts for AI agents. Glass interface, dither, film grain, lofi music, 30 second loops.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e10">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Interactive picture" aria-busy="true"></canvas>
+<div id="desk"><div id="cell"></div>
+  <article id="card" data-glass="card" aria-label="Notes" hidden>
+    <div id="tabs" role="group" aria-label="Notes"><button data-tab="design">Design</button><button data-tab="history">History</button><button data-tab="prompt">Prompt</button></div>
+    <div id="notes" tabindex="-1"></div>
+  </article>
+</div>
+<header id="top">
+  <div id="brand" data-glass="pill"></div>
+  <span id="feedback" role="status"></span><span id="hint">Drag to look, grab anything, click for sound</span>
+  <div id="tools" data-glass="pill">
+    <button id="sound" aria-pressed="false" aria-keyshortcuts="M"></button>
+    <button id="play" data-on="true" aria-keyshortcuts="Space"></button>
+    <button id="cam" aria-keyshortcuts="R"></button>
+    <button id="mesh" aria-pressed="false" aria-keyshortcuts="X"></button>
+    <button id="sheet" aria-pressed="false" aria-keyshortcuts="P"></button>
+    <button id="share"></button>
+    <button id="full"></button>
+    <button id="hide" aria-keyshortcuts="H"></button>
+  </div>
+</header>
+<nav id="tray" data-glass="card" aria-label="Worlds" hidden></nav>
+<footer id="bar" data-glass="pill">
+  <div id="caption"><h1 aria-live="polite">MEJALISM CORP</h1><button id="info" aria-expanded="false" aria-controls="card" aria-keyshortcuts="I"></button></div>
+  <div id="line" role="slider" tabindex="0" aria-label="Position in the 30 second loop" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"></div>
+  <time>00:00</time>
+  <div id="steps"><button id="prev"></button><button id="browse" aria-expanded="false" aria-controls="tray"><span>Worlds</span></button><button id="next"></button></div>
+</footer>
+<button id="show" hidden>Show controls</button>
+<div id="status" data-loading><span></span><p></p><button id="retry" hidden>Try again</button></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
